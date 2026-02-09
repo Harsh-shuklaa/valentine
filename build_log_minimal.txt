@@ -1,0 +1,98 @@
+﻿
+> valentine-proposal@0.0.0 build
+> vite build
+
+[36mvite v5.4.21 [32mbuilding for production...[36m[39m
+transforming...
+[32mΓ£ô[39m 3 modules transformed.
+node.exe : 
+[31mx[39m Build 
+failed in 131ms
+At C:\Program Files\n
+odejs\npm.ps1:29 
+char:3
++   & $NODE_EXE 
+$NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~
+    + CategoryInfo   
+           : NotSpe  
+  cified: ([31mx   
+ [39m Build faile    
+d in 131ms:Strin    
+g) [], RemoteExc    
+eption
+    + FullyQualified 
+   ErrorId : Native  
+  CommandError
+ 
+[31merror during 
+build:
+[31m[@tailwindcss/vi
+te:generate:build] 
+Cannot apply unknown 
+utility class 
+`bg-white/30`[31m
+file: [36mD:/Antigra
+vity/valentine-propos
+al/src/index.css[31m
+    at 
+onInvalidCandidate (f
+ile:///D:/Antigravity
+/valentine-proposal/n
+ode_modules/tailwindc
+ss/dist/chunk-CT46QCH
+7.mjs:21:1511)
+    at Ce (file:///D:
+/Antigravity/valentin
+e-proposal/node_modul
+es/tailwindcss/dist/c
+hunk-CT46QCH7.mjs:16:
+36652)
+    at file:///D:/Ant
+igravity/valentine-pr
+oposal/node_modules/t
+ailwindcss/dist/chunk
+-CT46QCH7.mjs:21:355
+    at br (file:///D:
+/Antigravity/valentin
+e-proposal/node_modul
+es/tailwindcss/dist/c
+hunk-CT46QCH7.mjs:3:1
+718)
+    at I (file:///D:/
+Antigravity/valentine
+-proposal/node_module
+s/tailwindcss/dist/ch
+unk-CT46QCH7.mjs:3:13
+77)
+    at Ae (file:///D:
+/Antigravity/valentin
+e-proposal/node_modul
+es/tailwindcss/dist/c
+hunk-CT46QCH7.mjs:21:
+172)
+    at Wi (file:///D:
+/Antigravity/valentin
+e-proposal/node_modul
+es/tailwindcss/dist/c
+hunk-CT46QCH7.mjs:38:
+294)
+    at async Za (file
+:///D:/Antigravity/va
+lentine-proposal/node
+_modules/tailwindcss/
+dist/chunk-CT46QCH7.m
+js:38:631)
+    at async rf (file
+:///D:/Antigravity/va
+lentine-proposal/node
+_modules/tailwindcss/
+dist/chunk-CT46QCH7.m
+js:38:1406)
+    at async lu (file
+:///D:/Antigravity/va
+lentine-proposal/node
+_modules/@tailwindcss
+/node/dist/index.mjs:
+10:3458)[39m
