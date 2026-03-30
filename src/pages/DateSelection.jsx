@@ -2,18 +2,27 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { Coffee, Film, Car, MapPin, IceCream, Star, Calendar, Copy, CheckCircle, ArrowRight } from 'lucide-react';
+import { valentineData } from '../data/valentineData';
 import confetti from 'canvas-confetti';
 
-const dateOptions = [
-  { id: 'cafe', title: 'Cute Cafe ☕', icon: Coffee, color: 'from-orange-400 to-amber-500' },
-  { id: 'movie', title: 'Movie Date 🎬', icon: Film, color: 'from-red-500 to-rose-600' },
-  { id: 'drive', title: 'Late Night Drive 🚗', icon: Car, color: 'from-blue-500 to-indigo-600' },
-  { id: 'walk', title: 'Ice Cream Walk 🍦', icon: IceCream, color: 'from-pink-400 to-purple-500' },
-  { id: 'surprise', title: 'Harsh’s Choice 😈', icon: Star, color: 'from-purple-600 to-indigo-600' },
-];
+const iconMap = {
+  Coffee: Coffee,
+  Film: Film,
+  Car: Car,
+  IceCream: IceCream,
+  Star: Star
+};
 
 const DateSelection = () => {
   const navigate = useNavigate();
+  const { dateThemes } = valentineData;
+  // Convert object to array for mapping
+  const dateOptions = Object.entries(dateThemes).map(([code, theme]) => ({
+    ...theme,
+    code, // Store the code (key) in the object
+    icon: iconMap[theme.icon] || Star // Map string to component
+  }));
+
   const [selectedDate, setSelectedDate] = useState(null);
   const [ticketGenerated, setTicketGenerated] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -30,9 +39,11 @@ const DateSelection = () => {
   };
 
   const copyToClipboard = () => {
-    navigator.clipboard.writeText("HARSHandHER");
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    if (selectedDate) {
+        navigator.clipboard.writeText(selectedDate.code);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+    }
   };
 
   const handleDone = () => {
@@ -40,10 +51,15 @@ const DateSelection = () => {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white relative overflow-hidden flex flex-col items-center justify-center p-4">
-      {/* Background */}
-      <div className="gradient-bg absolute inset-0 opacity-50" />
-      <div className="grain-overlay absolute inset-0 opacity-20" />
+    <motion.div 
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="min-h-screen bg-black flex flex-col items-center justify-center p-4 relative overflow-hidden"
+    >
+      {/* Background Ambience */}
+      <div className="gradient-bg absolute inset-0" />
+      <div className="grain-overlay absolute inset-0" />
       
       <div className="relative z-10 w-full max-w-4xl">
         <div className="text-center mb-10">
@@ -116,7 +132,7 @@ const DateSelection = () => {
                        <p className="text-center text-gray-500 text-sm font-bold uppercase tracking-widest mb-4">Secret Access Key</p>
                        
                        <div className="bg-gray-900 text-white rounded-xl p-4 flex items-center justify-between gap-4 cursor-pointer hover:bg-gray-800 transition group" onClick={copyToClipboard}>
-                           <code className="text-xl font-mono tracking-widest text-yellow-400 font-bold">HARSHandHER</code>
+                           <code className="text-xl font-mono tracking-widest text-yellow-400 font-bold">{selectedDate.code}</code>
                            <div className="bg-white/10 p-2 rounded-lg">
                                {copied ? <CheckCircle size={20} className="text-green-400" /> : <Copy size={20} className="text-gray-400 group-hover:text-white" />}
                            </div>
@@ -143,7 +159,7 @@ const DateSelection = () => {
           )}
         </AnimatePresence>
       </div>
-    </div>
+    </motion.div>
   );
 };
 

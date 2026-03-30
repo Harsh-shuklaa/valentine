@@ -13,8 +13,8 @@ const LoveQuizPage = () => {
   const [selectedOption, setSelectedOption] = useState(null);
   const [isAnswered, setIsAnswered] = useState(false);
 
-  // Fallback data if loveQuiz is not yet in valentineData during hot-reload
-  const questions = valentineData.loveQuiz || [
+  // Fallback data if entranceQuiz is not yet in valentineData during hot-reload
+  const questions = valentineData.entranceQuiz || [
     { question: "Fav Color?", options: ["Blue", "Black", "Red"], correct: 1 },
     { question: "Fav Food?", options: ["Pizza", "Biryani", "Burger"], correct: 1 },
     { question: "Dream Date?", options: ["Club", "Drive", "Beach"], correct: 1 }
@@ -54,7 +54,13 @@ const LoveQuizPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white flex items-center justify-center p-4 overflow-hidden relative">
+    <motion.div 
+      initial={{ opacity: 0, x: 100 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0, x: -100 }}
+      transition={{ duration: 0.5 }}
+      className="min-h-screen bg-black text-white flex items-center justify-center p-4 overflow-hidden relative"
+    >
       {/* Background */}
       <div className="gradient-bg absolute inset-0 opacity-40" />
       <div className="grain-overlay absolute inset-0 opacity-20" />
@@ -138,7 +144,7 @@ const LoveQuizPage = () => {
           )}
         </AnimatePresence>
       </div>
-    </div>
+    </motion.div>
   );
 };
 

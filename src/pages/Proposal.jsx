@@ -53,7 +53,12 @@ const Proposal = () => {
   const showRain = noCount >= 3;
 
   return (
-    <div className="relative w-full min-h-screen flex items-center justify-center p-4 overflow-hidden">
+    <motion.div 
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="relative w-full min-h-screen flex items-center justify-center p-4 overflow-hidden"
+    >
       {/* Dark Overlay for Sadness */}
       <div 
         className="absolute inset-0 bg-black pointer-events-none transition-opacity duration-1000 z-0" 
@@ -191,7 +196,7 @@ const Proposal = () => {
             </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </motion.div>
   );
 };
 

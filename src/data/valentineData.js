@@ -22,7 +22,7 @@ export const valentineData = {
     ],
     finalNoMessage: "Okay... now you only have one option 😌❤️"
   },
-  loveQuiz: [
+  entranceQuiz: [
     {
       id: 1,
       question: "What is my favorite color? 🎨",
@@ -33,7 +33,7 @@ export const valentineData = {
       id: 2,
       question: "What is my favorite food? 🍕",
       options: ["Pizza", "Biryani", "Burgers", "You 🌚"],
-      correct: 1 // Biryani
+      correct: 3 // Biryani
     },
     {
       id: 3,
@@ -42,6 +42,20 @@ export const valentineData = {
       correct: 1 // Long Drive
     }
   ],
+  secret: {
+    compliments: [
+      "I love how you get excited about small things 🥺",
+      "Your laugh is my favorite sound in the world 🎶",
+      "The way you tuck your hair behind your ear... dead. 💀❤️",
+      "You make even boring days feel special.",
+      "I love that I can be weird around you.",
+      "You have the prettiest eyes I've ever seen.",
+      "You’re smarter than you give yourself credit for.",
+      "I love how you care for people you love.",
+      "Simply existing in the same world as you is a flex.",
+      "You are my favorite notification. 📱❤️"
+    ]
+  },
   success: {
     confettiCount: 500,
     messages: [
@@ -165,5 +179,72 @@ export const valentineData = {
         correct: 1
       }
     ]
+  },
+  dateThemes: {
+    'COFFEEDATE': {
+      id: 'cafe',
+      title: 'Coffee Date ☕',
+      color: 'from-amber-500 to-orange-600',
+      bgImage: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1000&auto=format&fit=crop", 
+      ticketColor: "from-orange-400 to-amber-500",
+      icon: "Coffee",
+      description: "A cozy corner, warm coffee, and just us.",
+      customContent: {
+          subtitle: "Our Order:",
+          items: ["2 Cappuccinos ☕", "1 Cheesecake to share 🍰", "Endless talks 🗣️"]
+      }
+    },
+    'MOVIENIGHT': {
+      id: 'movie',
+      title: 'Movie Night 🎬',
+      color: 'from-red-600 to-rose-700',
+      bgImage: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1000&auto=format&fit=crop",
+      ticketColor: "from-red-500 to-rose-600",
+      icon: "Film",
+      description: "Popcorn, dark theater, and holding hands.",
+      customContent: {
+          subtitle: "Now Showing:",
+          items: ["A Romantic Comedy 💘", "Or a Horror Movie (so you hug me) 👻", "Lots of Caramel Popcorn 🍿"]
+      }
+    },
+    'LONGDRIVE': {
+      id: 'drive',
+      title: 'Late Night Drive 🚗',
+      color: 'from-blue-600 to-indigo-700',
+      bgImage: "https://images.unsplash.com/photo-1492551557933-34265f7af79e?q=80&w=1000&auto=format&fit=crop",
+      ticketColor: "from-blue-500 to-indigo-600",
+      icon: "Car",
+      description: "Just the road, our playlist, and the moon.",
+      customContent: {
+          subtitle: "On The Aux:",
+          items: ["Your Favorite Songs 🎶", "Slow Reverb Vibes 🌙", "Windows Down, Wind in Hair 🌬️"]
+      }
+    },
+    'ICEWALK': {
+      id: 'walk',
+      title: 'Ice Cream Walk 🍦',
+      color: 'from-pink-500 to-purple-600',
+      bgImage: "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?q=80&w=1000&auto=format&fit=crop",
+      ticketColor: "from-pink-400 to-purple-500",
+      icon: "IceCream",
+      description: "Sweet treats and long conversations.",
+      customContent: {
+          subtitle: "The Plan:",
+          items: ["Double Scoop Cone 🍦", "Walking under the stars ✨", "Holding hands tight 🤝"]
+      }
+    },
+    'HARSHandHER': {
+      id: 'surprise',
+      title: 'Harsh’s Choice 😈',
+      color: 'from-purple-600 to-indigo-600',
+      bgImage: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1000&auto=format&fit=crop",
+      ticketColor: "from-purple-600 to-indigo-600",
+      icon: "Star",
+      description: "I have something special planned... trust me.",
+      customContent: {
+          subtitle: "The Ultimate Date:",
+          items: ["A Surprise Location 🎁", "Your Favorite Food 🍝", "A Gift I Made For You 💌", "And a Promise... 💍"]
+      }
+    }
   }
 };

@@ -6,13 +6,38 @@ import { Sparkles, Heart } from 'lucide-react';
 const Layout = ({ children }) => {
   const [cuteMode, setCuteMode] = useState(false);
 
+  // Easter Egg: Type "LOVE" to trigger confetti
+  React.useEffect(() => {
+    let keySequence = [];
+    const handleKeyDown = (e) => {
+      keySequence.push(e.key.toLowerCase());
+      if (keySequence.length > 4) keySequence.shift();
+      
+      if (keySequence.join('') === 'love') {
+        import('canvas-confetti').then((confetti) => {
+          confetti.default({
+            particleCount: 150,
+            spread: 100,
+            origin: { y: 0.6 },
+            colors: ['#ff0000', '#ff69b4', '#ffffff']
+          });
+        });
+        keySequence = [];
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
   return (
     <div className="relative min-h-screen text-gray-800 overflow-hidden font-sans">
       {/* Global Backgrounds */}
       <div className="gradient-bg"></div>
       <div className="grain-overlay"></div>
       
-      {/* Floating Particles */}
+      {/* Floating Particles - Reduced count/visibility or removed if user wants clean look, 
+          keeping a few subtle ones for romance */}
       {[...Array(15)].map((_, i) => (
         <motion.div
           key={i}

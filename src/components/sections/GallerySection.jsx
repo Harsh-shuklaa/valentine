@@ -7,7 +7,7 @@ const GallerySection = () => {
   const [isUnlocked, setIsUnlocked] = useState(false);
 
   return (
-    <section 
+    <motion.section 
       className="py-20 px-4 md:px-10 max-w-7xl mx-auto min-h-[600px]"
       onViewportLeave={() => setIsUnlocked(false)} // Auto-lock when scrolling away
     >
@@ -83,7 +83,7 @@ const GallerySection = () => {
           </motion.div>
         )}
       </AnimatePresence>
-    </section>
+    </motion.section>
   );
 };
 

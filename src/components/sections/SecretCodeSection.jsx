@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Lock, Unlock, Key, Sparkles } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { valentineData } from '../../data/valentineData';
 
 const SecretCodeSection = ({ onUnlock }) => {
   const [code, setCode] = useState('');
@@ -12,7 +13,13 @@ const SecretCodeSection = ({ onUnlock }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (code.trim() === SECRET_CODE) {
+    const cleanCode = code.trim().toUpperCase();
+    
+    // Check Master Code OR Date Theme Code
+    const isMaster = cleanCode === SECRET_CODE;
+    const isThemeCode = Object.keys(valentineData.dateThemes).includes(cleanCode);
+
+    if (isMaster || isThemeCode) {
       setIsUnlocked(true);
       confetti({
         particleCount: 150,
@@ -21,8 +28,8 @@ const SecretCodeSection = ({ onUnlock }) => {
         colors: ['#FF69B4', '#FFD700', '#ffffff']
       });
       setTimeout(() => {
-        onUnlock();
-      }, 1500); // Wait for animation
+        onUnlock(cleanCode); // Pass the code back to parent
+      }, 1500); 
     } else {
       setError(true);
       setTimeout(() => setError(false), 1000);
