@@ -1,11 +1,11 @@
 export const valentineData = {
-  herName: "Her Name", // Will be replaced dynamically but good to have a default
+  herName: "Mtto",
   hero: {
     title: ["Hey...", "I made something for you 💌", "Not everyone gets this kind of effort."],
-    cta: "Enter My Heart 💖"
+    cta: "Open Your Surprise 🎁"
   },
   proposal: {
-    title: "Will you be my Valentine? 💘",
+    title: "Ready for your surprise? 🎁",
     yesBtn: "Yes 😍",
     noBtn: "No 😒",
     noMessages: [
@@ -57,17 +57,17 @@ export const valentineData = {
     ]
   },
   success: {
-    confettiCount: 500,
+    confettiCount: 150,
     messages: [
       "Processing happiness...",
       "Loading love...",
       "Success 💖"
     ],
-    finalTitle: "YAYYYY 😭❤️ YOU SAID YES!",
+    finalTitle: "YAYYYY 😭❤️ SURPRISE UNLOCKED!",
     coupleHug: "https://media.giphy.com/media/l4pTdcifPZLpDjL1e/giphy.gif"
   },
   certificate: {
-    title: "Official Valentine Certificate 💌",
+    title: "Official Surprise Certificate 💌",
     reason: "For being the most special person in Harsh's universe.",
     signature: "Harsh 🤍"
   },
@@ -96,22 +96,77 @@ export const valentineData = {
     ]
   },
   gallery: [
-    "https://i.pinimg.com/736x/e1/3c/37/e13c377b16d910bb8dc39eaffbe61292.jpg",
-    "https://i.pinimg.com/736x/1b/0c/16/1b0c16b12ad028fc359f127ffae1f5c4.jpg",
-    "https://i.pinimg.com/736x/3b/e0/09/3be00911139c11951a67293ef94a0710.jpg",
-    "https://i.pinimg.com/736x/43/99/19/439919a35cfd73ff0486205614b315ec.jpg",
-    "https://i.pinimg.com/736x/45/83/27/45832714972d57f47d01a6bfae31c945.jpg",
-    "https://i.pinimg.com/736x/bb/3e/b5/bb3eb5148811387815cb0efc12733f34.jpg",
-    "https://i.pinimg.com/736x/25/dc/ce/25dcce5cb448def0ad2e8a9aeb0463b5.jpg",
-    "https://i.pinimg.com/736x/bd/3c/53/bd3c5399cdf2715515ea30dcbe5213ac.jpg", 
-    "https://i.pinimg.com/736x/c1/f3/ef/c1f3ef5fa54c25b714baa6495ab74a06.jpg",
-    "https://i.pinimg.com/736x/40/e6/ae/40e6ae2893771d47a4a9bffc148a39bc.jpg",
-    "https://i.pinimg.com/736x/fa/bc/26/fabc26dba8c9c230c47b2fdcbdd6eda7.jpg",
-    "https://i.pinimg.com/736x/f6/7e/1d/f67e1d1f1fc6449d905f6ebc2818732d.jpg",
-    "https://i.pinimg.com/736x/65/84/7d/65847d24b79320f4640d7204f36ce721.jpg",
-    "https://i.pinimg.com/736x/16/42/9c/16429c777cc30b42c6511a77a8eefe9d.jpg",
-    "https://i.pinimg.com/736x/0a/18/42/0a1842422008ffa2c51c2d606ef29600.jpg"
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.17.jpeg", caption: "Haathon se dil banaya hai, par asli dil toh tere paas hai 🤍✨" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.18 (1).jpeg", caption: "Kandhe par tera sar = mera poora sukoon 🤍✨" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.18 (2).jpeg", caption: "Jab tu paas hoti hai, waqt wahin ruk jaata hai 🥺❤️" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.18.jpeg", caption: "Door rehkar bhi video call par tu saamne ho toh din ban jaata hai 📱❤️" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.19 (1).jpeg", caption: "Gaalon par haath aur teri cute si smile — jaan le legi kya 😍💕" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.19 (2).jpeg", caption: "Tera haath mere kandhe par, aur meri duniya tere saath 💖✨" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.19.jpeg", caption: "Mera haath pakad ke rakha hai jaise kabhi chhodna hi nahi 🥺💘" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.20.jpeg", caption: "Retro filter aur teri pyaari si muskaan — sabse best frame 🎞️❤️" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.26 (1).jpeg", caption: "Yeh chhoti si smile har baar mera dil chura leti hai 😍❤️" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.26.jpeg", caption: "Teri meethi si hansi meri favourite aawaz hai 💕✨" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.27 (1).jpeg", caption: "Hamesha mere peeche aur hamesha mere dil ke sabse kareeb ❤️✨" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.27 (2).jpeg", caption: "Movie date, saath mein baithna aur haathon mein haath 🎬🤝" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.27 (3).jpeg", caption: "Tere haathon ki mehndi aur mere haath mein tera haath 💍❤️" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.27.jpeg", caption: "Sleeve ke peeche se tera woh sharma ke dekhna... dead 💀❤️" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.28 (1).jpeg", caption: "Tera mera Spider-Verse — sirf hum dono 🕷️❤️" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.28 (2).jpeg", caption: "Tere paas aake baithna hi sabse best lagta hai 🤍✨" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.28.jpeg", caption: "Hum dono ki chhoti-chhoti yaadein — saath mein sabse best 💌✨" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.29 (1).jpeg", caption: "Dil se dil tak, har pal sirf tera 💕✨" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.29 (2).jpeg", caption: "Teri aankhon mein hi toh meri poori duniya basti hai 👀❤️" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.29.jpeg", caption: "Pehli date aur teri woh pyaari si smile 😍❤️" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.30 (1).jpeg", caption: "Jab tera haath mere haath mein hota hai, sab perfect lagta hai 💍🤍" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.30 (2).jpeg", caption: "Tu phone dekh rahi thi aur main sirf tujhe 😍💖" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.30.jpeg", caption: "Best friends bhi aur sabse pyaara pyaar bhi 🤝💖" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.31 (1).jpeg", caption: "Sharmati hui tu aur bhi zyada pyaari lagti hai 🙈💖" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.31 (2).jpeg", caption: "Teri nazrein jab mujhpe tikti hain, dil wahin pighal jaata hai 🥺💕" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.31.jpeg", caption: "Dono ne milke dil banaya, aur wahi dil tere naam kar diya 🫶❤️" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.32 (1).jpeg", caption: "Jab tu baal kaan ke peeche karti hai, jaan hi le leti hai 💀💘" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.32 (2).jpeg", caption: "Kandhe par sar rakh ke sukoon milta hai sirf tere paas 🤍✨" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.32 (3).jpeg", caption: "Mirror ke saamne hum dono aur tera cute sa pose 😍❤️" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.32.jpeg", caption: "Chhoti si smile aur poora din ban gaya ✨❤️" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.33 (1).jpeg", caption: "Mere peeche chhup ke bhi sabse pyaari tu hi lagti hai 🙈💖" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.33 (2).jpeg", caption: "Har selfie mein sirf hum dono aur pyaar hi pyaar 💕✨" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.33.jpeg", caption: "Tera haath thaam ke lagta hai sab kuch mil gaya 🤍💘" },
+    { src: "/photos/WhatsApp Image 2026-12-18 at 13.51.34.jpeg", caption: "Mirror selfie mein bhi sharma rahi hai tu 🥺💘" }
   ],
+  galleryAlbums: {
+    firstDate: [
+      { src: "/photos/1st date/WhatsApp Image 2026-12-18 at 14.01.36 (1).jpeg", caption: "Tere paas aake baithna hi sabse best lagta hai 🤍✨" },
+      { src: "/photos/1st date/WhatsApp Image 2026-12-18 at 14.01.36.jpeg", caption: "Tera mera Spider-Verse — sirf hum dono 🕷️❤️" },
+      { src: "/photos/1st date/WhatsApp Image 2026-12-18 at 14.01.37 (1).jpeg", caption: "Pehli date aur teri woh pyaari si smile 😍❤️" },
+      { src: "/photos/1st date/WhatsApp Image 2026-12-18 at 14.01.37.jpeg", caption: "Duniya chhup ke dekhe, hum toh aise hi cute lagte hain 🕷️💖" },
+      { src: "/photos/1st date/WhatsApp Image 2026-12-18 at 14.01.38 (1).jpeg", caption: "Dil se dil tak, har pal sirf tera 💕✨" },
+      { src: "/photos/1st date/WhatsApp Image 2026-12-18 at 14.01.38 (2).jpeg", caption: "Teri aankhon mein hi toh meri poori duniya basti hai 👀❤️" },
+      { src: "/photos/1st date/WhatsApp Image 2026-12-18 at 14.01.38.jpeg", caption: "Mirror selfie mein bhi sharma rahi hai tu 🥺💘" },
+      { src: "/photos/1st date/WhatsApp Image 2026-12-18 at 14.01.39 (1).jpeg", caption: "Jab tera haath mere haath mein hota hai, sab perfect lagta hai 💍🤍" },
+      { src: "/photos/1st date/WhatsApp Image 2026-12-18 at 14.01.39 (2).jpeg", caption: "Tu phone dekh rahi thi aur main sirf tujhe 😍💖" },
+      { src: "/photos/1st date/WhatsApp Image 2026-12-18 at 14.01.39.jpeg", caption: "Best friends bhi aur sabse pyaara pyaar bhi 🤝💖" },
+      { src: "/photos/1st date/WhatsApp Image 2026-12-18 at 14.01.40 (1).jpeg", caption: "Sharmati hui tu aur bhi zyada pyaari lagti hai 🙈💖" },
+      { src: "/photos/1st date/WhatsApp Image 2026-12-18 at 14.01.40 (2).jpeg", caption: "Teri nazrein jab mujhpe tikti hain, dil wahin pighal jaata hai 🥺💕" },
+      { src: "/photos/1st date/WhatsApp Image 2026-12-18 at 14.01.40 (3).jpeg", caption: "Chhoti si smile aur poora din ban gaya ✨❤️" },
+      { src: "/photos/1st date/WhatsApp Image 2026-12-18 at 14.01.40.jpeg", caption: "Dono ne milke dil banaya, aur wahi dil tere naam kar diya 🫶❤️" },
+      { src: "/photos/1st date/WhatsApp Image 2026-12-18 at 14.01.41 (1).jpeg", caption: "Mere kandhe par chhup jaana — sabse cute moment 🤍🥺" },
+      { src: "/photos/1st date/WhatsApp Image 2026-12-18 at 14.01.41 (2).jpeg", caption: "Mirror ke saamne hum dono aur tera cute sa pose 😍❤️" },
+      { src: "/photos/1st date/WhatsApp Image 2026-12-18 at 14.01.41 (3).jpeg", caption: "Tera haath thaam ke lagta hai sab kuch mil gaya 🤍💘" },
+      { src: "/photos/1st date/WhatsApp Image 2026-12-18 at 14.01.41.jpeg", caption: "Jab tu baal kaan ke peeche karti hai, jaan hi le leti hai 💀💘" },
+      { src: "/photos/1st date/WhatsApp Image 2026-12-18 at 14.01.42 (1).jpeg", caption: "Har selfie mein sirf hum dono aur pyaar hi pyaar 💕✨" },
+      { src: "/photos/1st date/WhatsApp Image 2026-12-18 at 14.01.42.jpeg", caption: "Mere peeche chhup ke bhi sabse pyaari tu hi lagti hai 🙈💖" }
+    ],
+    secondDate: [
+      { src: "/photos/2nd date/WhatsApp Image 2026-12-18 at 14.02.21 (1).jpeg", caption: "Kandhe par tera sar = mera poora sukoon 🤍✨" },
+      { src: "/photos/2nd date/WhatsApp Image 2026-12-18 at 14.02.21.jpeg", caption: "Mera haath pakad ke rakha hai jaise kabhi chhodna hi nahi 🥺❤️" },
+      { src: "/photos/2nd date/WhatsApp Image 2026-12-18 at 14.02.22 (1).jpeg", caption: "Tera haath mere kandhe par, aur meri duniya tere saath 💖✨" },
+      { src: "/photos/2nd date/WhatsApp Image 2026-12-18 at 14.02.22 (2).jpeg", caption: "Retro vibe aur teri pyaari si muskaan — sabse best frame 🎞️❤️" },
+      { src: "/photos/2nd date/WhatsApp Image 2026-12-18 at 14.02.22 (3).jpeg", caption: "Yeh chhoti si smile har baar mera dil chura leti hai 😍❤️" },
+      { src: "/photos/2nd date/WhatsApp Image 2026-12-18 at 14.02.22.jpeg", caption: "Gaalon par haath aur cuteness 1000% 🥺💕" },
+      { src: "/photos/2nd date/WhatsApp Image 2026-12-18 at 14.02.23 (1).jpeg", caption: "Hamesha mere peeche aur hamesha mere dil ke kareeb ✨❤️" },
+      { src: "/photos/2nd date/WhatsApp Image 2026-12-18 at 14.02.23 (2).jpeg", caption: "Movie date, saath mein baithna aur haathon mein haath 🎬🤝" },
+      { src: "/photos/2nd date/WhatsApp Image 2026-12-18 at 14.02.23 (3).jpeg", caption: "Tere haathon ki mehndi aur mere haath mein tera haath 💍❤️" },
+      { src: "/photos/2nd date/WhatsApp Image 2026-12-18 at 14.02.23.jpeg", caption: "Sleeve ke peeche se tera woh sharma ke dekhna... dead 💀❤️" }
+    ]
+  },
   loveLetter: [
     "I like you, and I’m not hiding it.",
     "I don’t want to rush, I want to build.",

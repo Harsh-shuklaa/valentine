@@ -9,7 +9,6 @@ import { valentineData } from '../data/valentineData';
 import AboutHarshSection from '../components/sections/AboutHarshSection';
 import GallerySection from '../components/sections/GallerySection';
 import CertificateSection from '../components/sections/CertificateSection';
-import ParallaxSection from '../components/sections/ParallaxSection';
 import GamesSection from '../components/sections/GamesSection';
 import ReasonsSection from '../components/sections/ReasonsSection'; 
 import SecretCodeSection from '../components/sections/SecretCodeSection';
@@ -22,7 +21,7 @@ const FinalPage = () => {
   const [showSecret, setShowSecret] = useState(false);
   const [compliment, setCompliment] = useState('');
   const [yesAccepted, setYesAccepted] = useState(false);
-  const [isUnlocked, setIsUnlocked] = useState(false); // Secret Code State
+  const [isUnlocked, setIsUnlocked] = useState(true); // Open directly for easy access
   const [activeTheme, setActiveTheme] = useState(null); // Theme state
   const navigate = useNavigate();
 
@@ -45,7 +44,7 @@ const FinalPage = () => {
 
   const handleWhatsApp = () => {
     const phone = "919468121516";
-    const text = `Hey Harsh... your Valentine website was actually too cute 😭💖`;
+    const text = `Hey Harsh... your surprise website was actually too cute 😭💖`;
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, "_blank");
   };
 
@@ -63,7 +62,7 @@ const FinalPage = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="min-h-screen bg-black text-white relative overflow-x-hidden"
+        className="min-h-screen text-[#2d1b2e] relative overflow-x-hidden"
       >
         
         {/* BACKGROUND ELEMENTS */}
@@ -85,14 +84,14 @@ const FinalPage = () => {
                <Sparkles className="absolute -top-4 -right-4 text-yellow-300 animate-bounce" size={40} />
             </div>
             {heartClicks > 0 && heartClicks < 7 && (
-              <span className="absolute -bottom-10 left-1/2 -translate-x-1/2 text-lg text-pink-200 font-bold whitespace-nowrap">{7 - heartClicks} more clicks... 🥺</span>
+              <span className="absolute -bottom-10 left-1/2 -translate-x-1/2 text-lg text-pink-600 font-bold whitespace-nowrap">{7 - heartClicks} more clicks... 🥺</span>
             )}
           </motion.div>
           
-          <div className="glass px-10 py-8 rounded-[3rem] border border-white/20 backdrop-blur-md shadow-2xl max-w-4xl mx-auto transform hover:scale-105 transition duration-500">
+          <div className="glass px-6 py-8 md:px-10 rounded-[2.5rem] border border-pink-200/70 shadow-xl max-w-4xl mx-auto">
              <motion.h1 
                initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
-               className="text-6xl md:text-8xl font-serif font-bold bg-clip-text text-transparent bg-gradient-to-r from-pink-300 via-purple-300 to-indigo-300 mb-4 leading-tight"
+               className="text-6xl md:text-8xl font-serif font-bold bg-clip-text text-transparent bg-gradient-to-r from-pink-500 via-rose-500 to-purple-500 mb-4 leading-tight"
              >
                Yayyyy! 😭❤️
              </motion.h1>
@@ -101,81 +100,53 @@ const FinalPage = () => {
                initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }}
                className="space-y-2"
              >
-                <p className="text-2xl md:text-3xl text-white font-medium drop-shadow-md">
+                <p className="text-2xl md:text-3xl text-[#2d1b2e] font-medium">
                   You just made me the happiest person in the universe.
                 </p>
-                <p className="text-xl md:text-2xl text-pink-200 font-light">
+                <p className="text-xl md:text-2xl text-pink-600 font-normal">
                   Welcome to your dedicated corner of the internet, <span className="font-bold underline decoration-wavy decoration-pink-400">{herName}</span>.
                 </p>
              </motion.div>
           </div>
         </section>
 
+        {/* LOVE LETTER */}
+        <section id="letter" className="py-16 px-4 md:px-6 max-w-3xl mx-auto text-center space-y-8 scroll-mt-20">
+          <div className="glass-card p-8 md:p-14 rounded-[2.5rem] relative">
+            <Sparkles className="absolute top-8 left-8 text-yellow-300" />
+            <Sparkles className="absolute bottom-8 right-8 text-yellow-300" />
+            
+            <h3 className="text-3xl font-serif mb-8 text-pink-600 font-bold">A Letter From Harsh 💌</h3>
+            <div className="space-y-6 text-lg md:text-xl text-gray-700 font-normal leading-relaxed">
+              {valentineData.loveLetter.map((line, i) => (
+                <p key={i}>{line}</p>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* GALLERY */}
+        <div id="gallery" className="scroll-mt-20">
+          <GallerySection />
+        </div>
+
+        {/* REASONS I LOVE YOU (FLIP CARDS) */}
+        <div id="reasons" className="scroll-mt-20">
+          <ReasonsSection />
+        </div>
+
         {/* ABOUT HARSH */}
-        <div id="about" className="py-20 bg-black/10 backdrop-blur-sm scroll-mt-20">
-          <h2 className="text-center text-3xl md:text-5xl font-serif text-white mb-10">Meet The Guy 😌💙</h2>
+        <div id="about" className="py-16 bg-pink-50/50 scroll-mt-20">
+          <h2 className="text-center text-3xl md:text-5xl font-serif text-[#2d1b2e] mb-10">Meet The Guy 😌💙</h2>
           <AboutHarshSection />
         </div>
 
-        {/* 🔒 LOCKED SECTION */}
-        {!isUnlocked ? (
-          <SecretCodeSection onUnlock={(code) => {
-             setIsUnlocked(true);
-             // Check for theme
-             const { dateThemes } = valentineData;
-             if (dateThemes[code]) {
-                 setActiveTheme(dateThemes[code]);
-             }
-          }} />
-        ) : (
-          <motion.div
-             initial={{ opacity: 0 }}
-             animate={{ opacity: 1 }}
-             transition={{ duration: 1 }}
-          >
-              {/* REASONS I LOVE YOU (FLIP CARDS) */}
-              <div id="reasons" className="scroll-mt-20">
-                  <ReasonsSection />
-              </div>
+        {/* FUTURE MEMORIES */}
+        <div id="future" className="scroll-mt-20">
+          <FutureMemoriesSection />
+        </div>
 
-              {/* GALLERY */}
-              <div id="gallery" className="scroll-mt-20">
-                  <GallerySection />
-              </div>
-
-              {/* FUTURE MEMORIES */}
-              <div id="future" className="scroll-mt-20">
-                  <FutureMemoriesSection />
-              </div>
-
-              {/* PARALLAX UNIVERSE */}
-              <div id="parallax">
-                  <ParallaxSection />
-              </div>
-
-              {/* LOVE LETTER */}
-              <section id="letter" className="py-20 px-6 max-w-3xl mx-auto text-center space-y-8 scroll-mt-20">
-                  <div className="glass-card p-10 md:p-16 rounded-[3rem] relative">
-                  <Sparkles className="absolute top-10 left-10 text-yellow-300" />
-                  <Sparkles className="absolute bottom-10 right-10 text-yellow-300" />
-                  
-                  <h3 className="text-3xl font-serif mb-8 text-white">A Letter From Harsh 💌</h3>
-                  <div className="space-y-6 text-lg md:text-xl text-gray-300 font-light leading-relaxed">
-                      {valentineData.loveLetter.map((line, i) => (
-                      <motion.p 
-                          key={i}
-                          initial={{ opacity: 0, y: 10 }}
-                          whileInView={{ opacity: 1, y: 0 }}
-                          transition={{ delay: i * 0.5 }}
-                      >
-                          {line}
-                      </motion.p>
-                      ))}
-                  </div>
-                  </div>
-              </section>
-
-              {/* CERTIFICATE */}
+        {/* CERTIFICATE */}
               <div id="certificate" className="scroll-mt-20">
                   <CertificateSection />
               </div>
@@ -192,7 +163,7 @@ const FinalPage = () => {
                   <div className="space-y-4 min-h-[100px]">
                   <button 
                       onClick={generateCompliment}
-                      className="px-6 py-2 rounded-full border border-pink-500/50 text-pink-300 hover:bg-pink-500/10 transition text-sm uppercase tracking-widest"
+                      className="px-6 py-2 rounded-full border border-pink-400 text-pink-600 bg-white/70 hover:bg-pink-50 transition text-sm uppercase tracking-widest font-semibold"
                   >
                       ✨ Generate Compliment ✨
                   </button>
@@ -201,19 +172,19 @@ const FinalPage = () => {
                       <motion.p 
                       key={compliment}
                       initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}
-                      className="text-xl md:text-2xl font-serif text-white/90"
+                      className="text-xl md:text-2xl font-serif text-[#2d1b2e]"
                       >
                       "{compliment}"
                       </motion.p>
                   )}
                   </div>
               
-                  <h2 className="text-4xl hover:scale-110 transition-transform cursor-default">Now it's your turn... 💖</h2>
+                  <h2 className="text-4xl text-[#2d1b2e] font-serif">Now it's your turn... 💖</h2>
                   
                   <div className="flex flex-col md:flex-row gap-6 justify-center items-center px-4">
                   <button 
                       onClick={() => setYesAccepted(true)} // This will now trigger the new themed page
-                      className="bg-white text-gray-900 px-12 py-4 rounded-full text-xl font-bold shadow-xl hover:bg-gray-100 transition w-full md:w-auto"
+                      className="bg-gradient-to-r from-pink-500 to-rose-500 text-white px-12 py-4 rounded-full text-xl font-bold shadow-xl hover:opacity-95 transition w-full md:w-auto"
                   >
                       Yes, Harsh 😭❤️
                   </button>
@@ -240,8 +211,6 @@ const FinalPage = () => {
             </button>
           </footer>
               </section>
-          </motion.div>
-        )}
 
         {/* SECRET POPUP */}
         <AnimatePresence>

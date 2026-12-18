@@ -10,7 +10,7 @@ const ParallaxSection = () => {
              <motion.h2 
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                className="text-center text-4xl md:text-5xl font-serif text-white mb-16 relative z-10"
+                className="text-center text-4xl md:text-5xl font-serif text-[#2d1b2e] mb-16 relative z-10"
              >
                  {valentineData.parallax.title}
              </motion.h2>
@@ -28,7 +28,7 @@ const ParallaxSection = () => {
                          />
                          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80" />
                          <div className="absolute bottom-0 left-0 w-full p-8 md:p-12">
-                             <p className="text-white/90 text-xl md:text-2xl font-serif italic border-l-4 border-pink-500 pl-4 py-2">
+                             <p className="text-[#2d1b2e] text-xl md:text-2xl font-serif italic border-l-4 border-pink-500 pl-4 py-2">
                                  "{slide.caption}"
                              </p>
                          </div>

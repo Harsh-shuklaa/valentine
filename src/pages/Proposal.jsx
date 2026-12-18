@@ -78,8 +78,8 @@ const Proposal = () => {
                key="proposal-card"
                initial={{ opacity: 0, scale: 0.9 }} 
                animate={{ opacity: 1, scale: 1 }} 
-               exit={{ opacity: 0, scale: 1.1, filter: "blur(10px)" }}
-               className="glass-card p-10 rounded-[3rem] text-center max-w-2xl w-full border border-white/40 shadow-2xl relative z-10"
+               exit={{ opacity: 0, scale: 1.05 }}
+               className="glass-card p-8 md:p-10 rounded-[2.5rem] text-center max-w-2xl w-full border border-pink-200/70 shadow-xl relative z-10"
             >
                 <div className="flex justify-center mb-8">
                     <div className="relative">
@@ -92,10 +92,10 @@ const Proposal = () => {
                     </div>
                 </div>
 
-                <h1 className="text-4xl md:text-6xl font-serif text-white mb-4 leading-tight">
-                    Hey <span className="text-pink-300 drop-shadow-lg">{herName}</span>...
+                <h1 className="text-4xl md:text-6xl font-serif text-[#2d1b2e] mb-4 leading-tight">
+                    Hey <span className="text-pink-600">{herName}</span>...
                 </h1>
-                <p className="text-xl md:text-2xl text-gray-200 font-light mb-10 font-sans">
+                <p className="text-xl md:text-2xl text-gray-600 font-light mb-10 font-sans">
                     {noCount === 0 ? valentineData.proposal.title : "Why are you doing this to me? 🥺"}
                 </p>
 
@@ -114,7 +114,7 @@ const Proposal = () => {
                         whileHover={{ scale: 1.05, rotate: [0, -5, 5, 0] }}
                         whileTap={{ scale: 0.95 }}
                         onClick={handleNoClick}
-                        className="bg-white/10 text-white border border-white/30 px-10 py-4 rounded-full text-xl font-medium backdrop-blur-md hover:bg-red-500/20 transition-all w-full md:w-auto"
+                        className="bg-pink-100 text-pink-700 border border-pink-200 px-10 py-4 rounded-full text-xl font-medium hover:bg-red-100 transition-all w-full md:w-auto"
                         style={{ transform: `scale(${Math.max(0.5, 1 - noCount * 0.1)})` }}
                     >
                         {valentineData.proposal.noBtn}
@@ -124,11 +124,11 @@ const Proposal = () => {
         ) : (
             <motion.div
                 key="success-card"
-                className="text-center text-white z-20"
+                className="text-center text-[#2d1b2e] z-20"
             >
-                {successStep === 0 && <h2 className="text-4xl animate-pulse">Wait for it... 🫣</h2>}
-                {successStep === 1 && <h2 className="text-4xl text-pink-300 font-bold">Processing Happiness... 🔄</h2>}
-                {successStep === 2 && <h2 className="text-5xl text-yellow-300 font-bold">Loading Love... 💖</h2>}
+                {successStep === 0 && <h2 className="text-4xl text-[#2d1b2e] font-serif">Wait for it... 🫣</h2>}
+                {successStep === 1 && <h2 className="text-4xl text-pink-600 font-bold">Processing Happiness... 🔄</h2>}
+                {successStep === 2 && <h2 className="text-5xl text-rose-500 font-bold">Loading Love... 💖</h2>}
                 
                 {successStep >= 3 && (
                     <motion.div
@@ -148,10 +148,10 @@ const Proposal = () => {
                          <motion.button
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
-                            onClick={() => navigate('/love-quiz')}
-                            className="bg-white text-deepRed px-10 py-4 rounded-full text-xl font-bold shadow-2xl"
+                            onClick={() => navigate('/final')}
+                            className="bg-gradient-to-r from-pink-500 to-rose-500 text-white px-10 py-4 rounded-full text-xl font-bold shadow-xl"
                          >
-                             Next Surprise 💌
+                             Open Your Surprise 💌
                          </motion.button>
                     </motion.div>
                 )}

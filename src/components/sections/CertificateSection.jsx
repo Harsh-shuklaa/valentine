@@ -17,7 +17,7 @@ const CertificateSection = () => {
       const image = canvas.toDataURL("image/png");
       const link = document.createElement("a");
       link.href = image;
-      link.download = `Valentine_Certificate_${herName}.png`;
+      link.download = `Surprise_Certificate_${herName}.png`;
       link.click();
     }
   };
@@ -60,7 +60,7 @@ const CertificateSection = () => {
                         Certificate
                     </h2>
                     <h3 className="text-xl text-gray-400 font-sans tracking-[0.2em] uppercase">
-                        of Valentine Commitment
+                        of Special Love & Appreciation
                     </h3>
 
                     <div className="py-8">
@@ -96,7 +96,7 @@ const CertificateSection = () => {
                 onClick={handleDownload}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="glass-card px-8 py-3 rounded-full text-white font-bold flex items-center gap-2 hover:bg-white/10 transition"
+                className="bg-gradient-to-r from-pink-500 to-rose-500 px-8 py-3 rounded-full text-white font-bold flex items-center gap-2 shadow-lg hover:opacity-95 transition"
             >
                 <Download size={18} /> Download High-Res 🏅
             </motion.button>

@@ -77,10 +77,10 @@ const GamesSection = () => {
         viewport={{ once: true }}
         className="text-center mb-16"
       >
-        <h2 className="text-4xl md:text-6xl font-serif text-white mb-4 flex items-center justify-center gap-3">
-           <Gamepad2 className="text-pink-400" size={48} /> Game Center
+        <h2 className="text-4xl md:text-6xl font-serif text-[#2d1b2e] mb-4 flex items-center justify-center gap-3">
+           <Gamepad2 className="text-pink-500" size={48} /> Game Center
         </h2>
-        <p className="text-pink-200 text-lg max-w-2xl mx-auto">
+        <p className="text-pink-600 text-lg max-w-2xl mx-auto">
           Select a game to play. Warning: I might be too good at these. 😌
         </p>
       </motion.div>
@@ -105,7 +105,7 @@ const GamesSection = () => {
                 whileTap={{ scale: 0.98 }}
                 className="group relative overflow-hidden rounded-[2rem] p-1 text-left h-full"
               >
-                <div className="absolute inset-0 bg-white/5 border border-white/10 rounded-[2rem] backdrop-blur-sm transition-colors group-hover:bg-white/10" />
+                <div className="absolute inset-0 bg-white/85 border border-pink-200/80 rounded-[2rem] shadow-md transition-colors group-hover:bg-white" />
                 
                 {/* Gradient Background on Hover */}
                 <div className={`absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-gradient-to-br ${game.color}`} />
@@ -116,11 +116,11 @@ const GamesSection = () => {
                    </div>
                    
                    <div>
-                     <h3 className="text-2xl font-bold text-white mb-2">{game.title}</h3>
-                     <p className="text-gray-400 text-sm leading-relaxed">{game.description}</p>
+                     <h3 className="text-2xl font-bold text-[#2d1b2e] mb-2">{game.title}</h3>
+                     <p className="text-gray-600 text-sm leading-relaxed">{game.description}</p>
                    </div>
                    
-                   <div className="mt-auto pt-4 flex items-center gap-2 text-pink-300 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity transform translate-x-[-10px] group-hover:translate-x-0">
+                   <div className="mt-auto pt-4 flex items-center gap-2 text-pink-600 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity transform translate-x-[-10px] group-hover:translate-x-0">
                       Play Now <ArrowLeft className="rotate-180" size={16} />
                    </div>
                 </div>
@@ -142,7 +142,7 @@ const GamesSection = () => {
               {/* Back Button */}
               <button 
                 onClick={() => setActiveGame(null)}
-                className="mb-8 flex items-center gap-2 text-white/70 hover:text-white hover:bg-white/10 px-4 py-2 rounded-full transition-all w-fit"
+                className="mb-8 flex items-center gap-2 text-pink-600 hover:text-pink-700 hover:bg-pink-100 px-4 py-2 rounded-full transition-all w-fit font-medium"
               >
                  <ArrowLeft size={20} /> Back to Games
               </button>

@@ -1,14 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import ReactDOM from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Heart, Sparkles, User, Image, Mail, Award, Gamepad2, Home } from 'lucide-react';
+import { User, Image, Mail, Award, Gamepad2, Home } from 'lucide-react';
 
 const navItems = [
   { id: 'hero', icon: Home, label: 'Home' },
-  { id: 'parallax', icon: Sparkles, label: 'Universe' },
-  { id: 'about', icon: User, label: 'Him' },
-  { id: 'gallery', icon: Image, label: 'Us' },
   { id: 'letter', icon: Mail, label: 'Letter' },
+  { id: 'gallery', icon: Image, label: 'Us' },
+  { id: 'about', icon: User, label: 'Him' },
   { id: 'certificate', icon: Award, label: 'Cert' },
   { id: 'games', icon: Gamepad2, label: 'Games' },
 ];
@@ -51,7 +50,7 @@ const FinalPageNavbar = () => {
       <motion.nav
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        className="bg-black/40 backdrop-blur-xl border border-white/10 rounded-full px-2 py-2 shadow-2xl pointer-events-auto max-w-[95vw] md:max-w-fit"
+        className="bg-white/85 backdrop-blur-md border border-pink-200/70 rounded-full px-2 py-2 shadow-lg pointer-events-auto max-w-[95vw] md:max-w-fit"
       >
         <ul className="flex items-center gap-1 md:gap-2">
           {navItems.map((item) => (
@@ -60,11 +59,11 @@ const FinalPageNavbar = () => {
                 onClick={() => scrollToSection(item.id)}
                 className={`relative px-3 py-2 md:px-4 md:py-2 rounded-full flex items-center gap-2 transition-all duration-300 ${
                   activeSection === item.id 
-                    ? 'text-white bg-white/10' 
-                    : 'text-gray-400 hover:text-white hover:bg-white/5'
+                    ? 'text-pink-600 bg-pink-100/80 font-semibold' 
+                    : 'text-gray-600 hover:text-pink-600 hover:bg-pink-50'
                 }`}
               >
-                <item.icon size={18} className={activeSection === item.id ? "text-pink-400" : ""} />
+                <item.icon size={18} className={activeSection === item.id ? "text-pink-600" : ""} />
                 <span className={`text-sm font-medium hidden md:block ${activeSection === item.id ? 'block' : ''}`}>
                   {item.label}
                 </span>

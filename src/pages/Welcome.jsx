@@ -22,19 +22,19 @@ const Welcome = () => {
             className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-pink-500/20 rounded-full blur-[80px] pointer-events-none"
         />
 
-        <motion.div className="space-y-8 text-2xl md:text-4xl text-white font-serif tracking-wide leading-relaxed drop-shadow-lg">
-            <div className="min-h-[1.5em] text-pink-200/90 font-light">
+        <motion.div className="space-y-8 text-2xl md:text-4xl text-[#2d1b2e] font-serif tracking-wide leading-relaxed">
+            <div className="min-h-[1.5em] text-pink-600 font-light">
                 <Typewriter text={lines[0]} onComplete={() => setTimeout(() => setStep(1), 1000)} />
             </div>
             
             {step >= 1 && (
-                <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} className="min-h-[1.5em] font-medium">
+                <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} className="min-h-[1.5em] font-semibold text-[#2d1b2e]">
                     <Typewriter text={lines[1]} onComplete={() => setTimeout(() => setStep(2), 1500)} />
                 </motion.div>
             )}
 
             {step >= 2 && (
-                 <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} className="text-xl md:text-2xl text-gray-300 font-sans font-light mt-4">
+                 <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} className="text-xl md:text-2xl text-gray-600 font-sans font-light mt-4">
                     <Typewriter text={lines[2]} onComplete={() => setTimeout(() => setShowButton(true), 800)} />
                  </motion.div>
             )}
@@ -50,8 +50,11 @@ const Welcome = () => {
             <motion.button
             whileHover={{ scale: 1.05, boxShadow: "0 0 25px rgba(251, 111, 146, 0.6)" }}
             whileTap={{ scale: 0.95 }}
-            onClick={() => navigate('/name')}
-            className="glass-card px-10 py-5 rounded-full text-xl md:text-2xl font-serif text-white flex items-center gap-3 group border border-white/30 hover:bg-white/10 transition-all duration-300 relative overflow-hidden"
+            onClick={() => {
+              localStorage.setItem('valentineName', valentineData.herName);
+              navigate('/proposal');
+            }}
+            className="bg-gradient-to-r from-pink-500 to-rose-500 px-10 py-5 rounded-full text-xl md:text-2xl font-serif text-white flex items-center gap-3 group shadow-xl hover:shadow-pink-500/30 transition-all duration-300 relative overflow-hidden"
             >
             <span className="relative z-10">{valentineData.hero.cta}</span>
             <ChevronRight className="relative z-10 group-hover:translate-x-1 transition-transform" />
