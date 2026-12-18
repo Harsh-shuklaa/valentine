@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Heart, ArrowLeft, Gamepad2, Stars, HelpCircle } from 'lucide-react';
+import { Heart, ArrowLeft, Gamepad2, Stars, HelpCircle, Disc } from 'lucide-react';
 
 
 // Games
+import SpinWheelGame from '../games/SpinWheelGame';
 import CompatibilityGame from '../games/CompatibilityGame';
 import WouldYouRather from '../games/WouldYouRather';
 import LoveQuiz from '../games/LoveQuiz';
@@ -13,52 +14,60 @@ import LoveMemoryGame from '../games/LoveMemoryGame';
 
 const gamesList = [
   {
-    id: 'compatibility',
-    title: 'Love Calculator',
-    description: 'Check our compatibility score! warning: it might be 100% 😌',
-    icon: Heart,
+    id: 'spinwheel',
+    title: 'Romantic Spin Wheel 🎡',
+    description: 'Wheel ghumao aur jeeto ice cream, hugs, ya movie date! 💖',
+    icon: Disc,
     color: 'from-pink-500 to-rose-500',
-    component: CompatibilityGame
+    component: SpinWheelGame
+  },
+  {
+    id: 'memory',
+    title: 'Photo Memory Match 📸',
+    description: 'Apni 1st & 2nd date ki real photos match karo! 🧠✨',
+    icon: HelpCircle,
+    color: 'from-emerald-400 to-teal-600',
+    component: LoveMemoryGame
   },
   {
     id: 'quiz',
-    title: 'Love Quiz',
-    description: 'How well do you actually know me? Take the test! 📝',
+    title: 'Love Quiz 📝',
+    description: 'Dekhte hain tum Harsh ko kitna jaanti ho! 😌',
     icon: HelpCircle,
     color: 'from-purple-500 to-indigo-500',
     component: LoveQuiz
   },
   {
     id: 'tictactoe',
-    title: 'Love Tic-Tac-Toe',
-    description: 'Beat Harsh if you can! (Hearts vs Hearts) ❤️❤️',
+    title: 'Love Tic-Tac-Toe ❤️',
+    description: 'Harsh ko hara ke dikhao — jeetne par reward milega! 🏆',
     icon: Gamepad2,
-    color: 'from-blue-400 to-cyan-400',
+    color: 'from-blue-400 to-cyan-500',
     component: LoveTicTacToe
   },
   {
     id: 'diceduel',
-    title: 'Dice Duel',
-    description: 'High stakes! Winner gets a wish granted. 🎲✨',
+    title: 'Dice Duel 🎲',
+    description: 'High stakes! Jo jeeta uski 1 wish poori hogi ✨',
     icon: Stars,
-    color: 'from-yellow-400 to-orange-500',
+    color: 'from-amber-400 to-orange-500',
     component: LoveDiceDuel
   },
   {
-    id: 'memory',
-    title: 'Memory Match',
-    description: 'Can you beat Harsh memory? 🧠⚡',
-    icon: HelpCircle,
-    color: 'from-green-400 to-emerald-600',
-    component: LoveMemoryGame
-  },
-  {
     id: 'wyr',
-    title: 'Would You Rather',
-    description: 'Harsh vs You! Whose choice is better? 🤔',
+    title: 'Would You Rather 🤔',
+    description: 'Cute couple choices — tumhara favourite kya hai? 💕',
     icon: Stars,
     color: 'from-purple-400 to-fuchsia-500',
     component: WouldYouRather
+  },
+  {
+    id: 'compatibility',
+    title: 'Love Meter 🔥',
+    description: 'Humara couple energy score check karo! 😌❤️',
+    icon: Heart,
+    color: 'from-rose-400 to-pink-600',
+    component: CompatibilityGame
   }
 ];
 

@@ -1,189 +1,207 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Brain, Sparkles, User, Cpu } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Brain, RotateCcw, User, Cpu, Gift } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
-const EMOJIS = ['❤️', '💍', '🍕', '🌹', '💌', '🎧', '✈️', '🐶'];
-const CARDS = [...EMOJIS, ...EMOJIS].sort(() => Math.random() - 0.5);
+const PHOTO_PAIRS = [
+  '/photos/1st date/WhatsApp Image 2026-12-18 at 14.01.40.jpeg',
+  '/photos/1st date/WhatsApp Image 2026-12-18 at 14.01.37 (1).jpeg',
+  '/photos/1st date/WhatsApp Image 2026-12-18 at 14.01.39 (1).jpeg',
+  '/photos/2nd date/WhatsApp Image 2026-12-18 at 14.02.21 (1).jpeg',
+  '/photos/2nd date/WhatsApp Image 2026-12-18 at 14.02.23 (2).jpeg',
+  '/photos/2nd date/WhatsApp Image 2026-12-18 at 14.02.23 (3).jpeg',
+];
 
 const LoveMemoryGame = () => {
   const [cards, setCards] = useState([]);
   const [flipped, setFlipped] = useState([]);
   const [matched, setMatched] = useState([]);
-  
+
   const [playerScore, setPlayerScore] = useState(0);
   const [aiScore, setAiScore] = useState(0);
   const [isPlayerTurn, setIsPlayerTurn] = useState(true);
-  const [gameMessage, setGameMessage] = useState("Your Turn! Find a match.");
+  const [gameMessage, setGameMessage] = useState('Tumhari baari! Ek photo pair dhundo 📸');
   const [gameOver, setGameOver] = useState(false);
 
-  // Initialize Game
   useEffect(() => {
     resetGame();
   }, []);
 
   const resetGame = () => {
-    const shuffled = [...EMOJIS, ...EMOJIS]
+    const shuffled = [...PHOTO_PAIRS, ...PHOTO_PAIRS]
       .sort(() => Math.random() - 0.5)
-      .map((emoji, index) => ({ id: index, emoji, isFlipped: false, isMatched: false }));
-    
+      .map((src, index) => ({ id: index, src }));
+
     setCards(shuffled);
     setFlipped([]);
     setMatched([]);
     setPlayerScore(0);
     setAiScore(0);
     setIsPlayerTurn(true);
-    setGameMessage("Your Turn! Find a match.");
+    setGameMessage('Tumhari baari! Ek photo pair dhundo 📸');
     setGameOver(false);
   };
 
-  // Check Matches
   useEffect(() => {
     if (flipped.length === 2) {
       const [first, second] = flipped;
-      if (cards[first].emoji === cards[second].emoji) {
-        // Match found
-        setMatched([...matched, first, second]);
+      if (cards[first].src === cards[second].src) {
+        setMatched((prev) => [...prev, first, second]);
         setFlipped([]);
-        
+
         if (isPlayerTurn) {
-            setPlayerScore(prev => prev + 1);
-            setGameMessage("Nice! You got a match! 🎉 Go again.");
+          setPlayerScore((prev) => prev + 1);
+          setGameMessage('Wah! Match mil gaya 🎉 Ek aur chance!');
         } else {
-            setAiScore(prev => prev + 1);
-            setGameMessage("Harsh found a match! 🤖 He goes again.");
+          setAiScore((prev) => prev + 1);
+          setGameMessage('Harsh ko match mil gaya! 😈');
         }
-        // Turn stays with current player on match
       } else {
-        // No match
-        setTimeout(() => {
+        const timer = setTimeout(() => {
           setFlipped([]);
-          setIsPlayerTurn(!isPlayerTurn); // Switch turn
-        }, 1000);
+          setIsPlayerTurn((prev) => !prev);
+          setGameMessage(isPlayerTurn ? 'Harsh ki baari... 🤔' : 'Tumhari baari Mtto! 💖');
+        }, 900);
+        return () => clearTimeout(timer);
       }
     }
   }, [flipped]);
 
-  // Game Over Check
   useEffect(() => {
-      if (matched.length === CARDS.length && matched.length > 0) {
-          setGameOver(true);
-          if (playerScore > aiScore) {
-              setGameMessage("YOU WIN! 😭❤️ Smartest gf ever.");
-              confetti();
-          } else if (aiScore > playerScore) {
-              setGameMessage("Harsh Wins! 🧠 Better luck next time!");
-          } else {
-              setGameMessage("It's a Tie! 🤝");
-          }
-      }
-  }, [matched, playerScore, aiScore]);
+    if (!isPlayerTurn && !gameOver && flipped.length === 0 && matched.length < cards.length) {
+      const timer = setTimeout(() => {
+        makeAiMove();
+      }, 800);
+      return () => clearTimeout(timer);
+    }
+  }, [isPlayerTurn, flipped, gameOver, matched]);
 
-  // AI Logic
   useEffect(() => {
-      if (!isPlayerTurn && !gameOver && flipped.length === 0) {
-          setGameMessage("Harsh is thinking... 💭");
-          
-          setTimeout(() => {
-              makeAiMove();
-          }, 1500);
-      } else if (!isPlayerTurn && !gameOver && flipped.length === 2) {
-           // AI turn end logic is handled in the Match Check useEffect
+    if (cards.length > 0 && matched.length === cards.length) {
+      setGameOver(true);
+      if (playerScore >= aiScore) {
+        setGameMessage('Jeet gayi Mtto!! 🏆💖');
+        confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+      } else {
+        setGameMessage('Harsh jeet gaya! Par treat fir bhi tumhari 🍦');
       }
-      // Update message if it's player turn and start of turn
-      else if (isPlayerTurn && flipped.length === 0 && !gameOver) {
-          // Keep existing message if it was "Go again", otherwise generic
-          if (!gameMessage.includes("Go again")) {
-             setGameMessage("Your Turn! Pick two cards.");
-          }
-      }
-  }, [isPlayerTurn, gameOver, flipped.length]);
+    }
+  }, [matched]);
 
   const makeAiMove = () => {
-      // Find available unmatched cards
-      const available = cards.map((c, i) => !matched.includes(i) ? i : null).filter(i => i !== null);
-      
-      if (available.length < 2) return;
+    const available = cards
+      .map((_, idx) => idx)
+      .filter((idx) => !matched.includes(idx) && !flipped.includes(idx));
+    if (available.length < 2) return;
 
-      // Simple AI: Random two cards (making it beatable)
-      // Enhance: Could remember cards but let's keep it "Human-like" (random for now)
-      
-      // Pick first card
-      const first = available[Math.floor(Math.random() * available.length)];
-      // Pick second card (different from first)
-      let second = available[Math.floor(Math.random() * available.length)];
-      while (second === first) {
-          second = available[Math.floor(Math.random() * available.length)];
-      }
+    const first = available[Math.floor(Math.random() * available.length)];
+    const remaining = available.filter((id) => id !== first);
+    const second = remaining[Math.floor(Math.random() * remaining.length)];
 
-      // Flip them sequentially
-      setFlipped([first]);
-      setTimeout(() => {
-          setFlipped([first, second]);
-      }, 500);
+    setFlipped([first]);
+    setTimeout(() => {
+      setFlipped([first, second]);
+    }, 450);
   };
 
   const handleCardClick = (index) => {
-    if (!isPlayerTurn || gameOver || flipped.length >= 2 || matched.includes(index) || flipped.includes(index)) return;
-    setFlipped([...flipped, index]);
+    if (!isPlayerTurn || gameOver) return;
+    if (flipped.length >= 2 || flipped.includes(index) || matched.includes(index)) return;
+    setFlipped((prev) => [...prev, index]);
   };
 
   return (
-    <div className="glass-card p-4 md:p-8 rounded-[2.5rem] border border-white/10 h-full flex flex-col items-center">
-      <div className="flex justify-between w-full items-center mb-6">
-         <h3 className="text-2xl font-bold text-white flex items-center gap-2">
-            <Brain className="text-purple-400" /> Memory Match
-         </h3>
-         <button onClick={resetGame} className="p-2 hover:bg-white/10 rounded-full transition">
-            <Sparkles size={20} className="text-white/60" />
-         </button>
+    <div className="glass-card p-5 sm:p-8 rounded-[2rem] max-w-2xl mx-auto flex flex-col items-center">
+      <div className="flex justify-between w-full items-center mb-5">
+        <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#2d1b2e] flex items-center gap-2">
+          <Brain className="text-pink-500" /> Photo Memory Match
+        </h3>
+        <button
+          onClick={resetGame}
+          className="p-2 bg-pink-50 hover:bg-pink-100 text-pink-600 rounded-full transition"
+          title="Restart Game"
+        >
+          <RotateCcw size={18} />
+        </button>
       </div>
 
       {/* Scoreboard */}
-      <div className="flex gap-4 mb-6 w-full max-w-sm">
-          <div className={`flex-1 p-3 rounded-xl border transition-all ${isPlayerTurn ? 'bg-pink-500/20 border-pink-500' : 'bg-white/5 border-white/10'}`}>
-              <p className="text-xs font-bold text-pink-300 mb-1 flex items-center gap-1"><User size={12}/> YOU</p>
-              <p className="text-2xl font-bold text-white">{playerScore}</p>
+      <div className="flex justify-between w-full mb-4 gap-3">
+        <div
+          className={`flex-1 p-3 rounded-xl border transition-all ${
+            isPlayerTurn ? 'bg-pink-100/90 border-pink-400' : 'bg-pink-50/60 border-pink-100'
+          }`}
+        >
+          <div className="flex items-center gap-1.5 text-pink-600 font-bold text-xs uppercase">
+            <User size={14} /> Mtto
           </div>
-          <div className={`flex-1 p-3 rounded-xl border transition-all ${!isPlayerTurn ? 'bg-blue-500/20 border-blue-500' : 'bg-white/5 border-white/10'}`}>
-              <p className="text-xs font-bold text-blue-300 mb-1 flex items-center gap-1"><Cpu size={12}/> HARSH</p>
-              <p className="text-2xl font-bold text-white">{aiScore}</p>
+          <p className="text-2xl font-bold text-[#2d1b2e]">{playerScore}</p>
+        </div>
+
+        <div
+          className={`flex-1 p-3 rounded-xl border transition-all ${
+            !isPlayerTurn ? 'bg-purple-100/90 border-purple-400' : 'bg-pink-50/60 border-pink-100'
+          }`}
+        >
+          <div className="flex items-center gap-1.5 text-purple-600 font-bold text-xs uppercase">
+            <Cpu size={14} /> Harsh
           </div>
+          <p className="text-2xl font-bold text-[#2d1b2e]">{aiScore}</p>
+        </div>
       </div>
 
-      <p className="text-white font-medium mb-6 animate-pulse min-h-[1.5rem] text-center">{gameMessage}</p>
+      <p className="text-pink-700 font-semibold text-sm sm:text-base mb-5 text-center min-h-[1.5rem]">
+        {gameMessage}
+      </p>
 
-      {/* Grid */}
-      <div className="grid grid-cols-4 gap-2 md:gap-3 w-full max-w-sm aspect-square">
+      {/* Photo Grid */}
+      <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5 sm:gap-3 w-full max-w-lg">
         {cards.map((card, index) => {
-           const isFlipped = flipped.includes(index) || matched.includes(index);
-           const isMatched = matched.includes(index);
-           
-           return (
-             <motion.div
-               key={index}
-               className="relative w-full h-full perspective-1000 cursor-pointer"
-               onClick={() => handleCardClick(index)}
-               whileHover={{ scale: 1.05 }}
-               whileTap={{ scale: 0.95 }}
-             >
-               <motion.div
-                 className={`w-full h-full rounded-xl flex items-center justify-center text-3xl shadow-lg transition-all duration-500 transform-style-3d ${isFlipped ? 'rotate-y-180 bg-white text-gray-900 border-2 border-pink-500' : 'bg-gradient-to-br from-pink-500/80 to-purple-600/80 border border-white/20'}`}
-                 style={{ backfaceVisibility: 'hidden' }}
-                 initial={false}
-                 animate={{ rotateY: isFlipped ? 180 : 0 }}
-               >
-                 {isFlipped ? (
-                     <div style={{ transform: 'rotateY(180deg)' }}>{card.emoji}</div>
-                 ) : (
-                     <Sparkles className="text-white/30" size={16} />
-                 )}
-               </motion.div>
-             </motion.div>
-           );
+          const isRevealed = flipped.includes(index) || matched.includes(index);
+          const isMatched = matched.includes(index);
+
+          return (
+            <motion.button
+              key={card.id}
+              onClick={() => handleCardClick(index)}
+              whileTap={{ scale: 0.96 }}
+              className={`aspect-[4/5] rounded-xl overflow-hidden border-2 transition-all shadow-sm ${
+                isMatched
+                  ? 'border-green-400 ring-2 ring-green-200'
+                  : isRevealed
+                    ? 'border-pink-400'
+                    : 'border-pink-200 bg-gradient-to-br from-pink-400 to-rose-400 hover:opacity-95'
+              }`}
+            >
+              {isRevealed ? (
+                <img src={card.src} alt="Memory" className="w-full h-full object-cover" />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center text-white text-2xl">
+                  💖
+                </div>
+              )}
+            </motion.button>
+          );
         })}
       </div>
-    
+
+      {gameOver && (
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mt-6 w-full p-4 rounded-2xl bg-pink-50 border border-pink-200 text-center space-y-2"
+        >
+          <p className="text-pink-700 font-bold flex items-center justify-center gap-2">
+            <Gift size={18} /> Coupon Unlocked: 1 Free Ice Cream Date 🍦
+          </p>
+          <button
+            onClick={resetGame}
+            className="px-6 py-2 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white font-semibold text-sm shadow"
+          >
+            Play Again
+          </button>
+        </motion.div>
+      )}
     </div>
   );
 };

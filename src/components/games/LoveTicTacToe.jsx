@@ -107,7 +107,7 @@ const LoveTicTacToe = () => {
     return (
       <button
         onClick={() => handleClick(index)}
-        className="w-20 h-20 md:w-24 md:h-24 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center text-4xl transition hover:bg-white/10 relative overflow-hidden"
+        className="w-20 h-20 md:w-24 md:h-24 bg-pink-50/90 border-2 border-pink-200 rounded-xl flex items-center justify-center text-4xl transition hover:bg-pink-100 relative overflow-hidden"
         disabled={winner || board[index] || !isXNext}
       >
         <AnimatePresence>
@@ -128,19 +128,19 @@ const LoveTicTacToe = () => {
 
   return (
     <div className="flex flex-col items-center justify-center p-4">
-      <div className="flex justify-between w-full max-w-sm mb-6 items-center bg-white/5 px-6 py-3 rounded-full border border-white/10">
+      <div className="flex justify-between w-full max-w-sm mb-6 items-center bg-white/85 px-6 py-3 rounded-full border border-pink-200 shadow-sm">
           <div className={`flex items-center gap-2 ${isXNext ? 'opacity-100 scale-110' : 'opacity-50'} transition duration-300`}>
               <Heart size={20} className="text-pink-500 fill-pink-500" />
-              <span className="font-bold text-white">You</span>
+              <span className="font-bold text-[#2d1b2e]">Mtto</span>
           </div>
-          <div className="text-gray-500 text-xs font-mono">VS</div>
+          <div className="text-pink-400 text-xs font-mono font-bold">VS</div>
           <div className={`flex items-center gap-2 ${!isXNext ? 'opacity-100 scale-110' : 'opacity-50'} transition duration-300`}>
-              <span className="font-bold text-white">Harsh</span>
-              <Heart size={20} className="text-blue-400" />
+              <span className="font-bold text-[#2d1b2e]">Harsh</span>
+              <Heart size={20} className="text-purple-500" />
           </div>
       </div>
 
-      <div className="glass-card p-6 md:p-8 rounded-[2rem] border border-white/10 relative">
+      <div className="glass-card p-6 md:p-8 rounded-[2rem] relative">
           
           {/* Winner Overlay */}
           <AnimatePresence>
@@ -153,15 +153,15 @@ const LoveTicTacToe = () => {
                         initial={{ scale: 0.5, y: 20 }} animate={{ scale: 1, y: 0 }}
                         className="bg-white text-gray-900 p-6 rounded-2xl text-center shadow-2xl border-4 border-pink-500"
                     >
-                         <h3 className="text-3xl font-extrabold mb-2 bg-clip-text text-transparent bg-gradient-to-r from-pink-500 to-purple-500">
-                             {winner === 'Draw' ? "It's a Tie! 🤝" : winner === 'X' ? "You Won! 💖" : "Harsh Won! 💜"}
+                         <h3 className="text-3xl font-extrabold mb-2 bg-clip-text text-transparent bg-gradient-to-r from-pink-500 to-rose-500">
+                             {winner === 'Draw' ? "Tie Ho Gaya! 🤝" : winner === 'X' ? "Mtto Jeet Gayi! 💖" : "Harsh Jeet Gaya! 💜"}
                          </h3>
-                         <p className="text-gray-500 text-sm mb-4">
-                             {winner === 'X' ? "Love conquers algorithms!" : winner === 'O' ? "Better luck next time 🥺" : "Perfectly balanced."}
+                         <p className="text-gray-600 text-sm mb-4 px-2">
+                             {winner === 'X' ? "Reward: Harsh owes you a Late Night Drive 🚗✨" : winner === 'O' ? "Koi baat nahi, ek aur try! 🥺" : "Dono barabar smart hain 😌"}
                          </p>
                          <button 
                              onClick={resetGame}
-                             className="bg-gray-900 text-white px-6 py-2 rounded-full font-bold hover:scale-105 transition"
+                             className="bg-gradient-to-r from-pink-500 to-rose-500 text-white px-6 py-2 rounded-full font-bold hover:opacity-95 transition"
                          >
                              Play Again
                          </button>
@@ -181,8 +181,8 @@ const LoveTicTacToe = () => {
 
       <div className="mt-8">
            {!winner && (
-               <p className="text-white/60 text-sm animate-pulse">
-                   {isXNext ? "Your Turn..." : "Harsh is thinking..."}
+               <p className="text-pink-600 font-medium text-sm">
+                   {isXNext ? "Tumhari baari Mtto..." : "Harsh soch raha hai... 🤔"}
                </p>
            )}
       </div>
